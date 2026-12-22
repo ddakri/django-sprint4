@@ -172,7 +172,6 @@ def add_comment(request, post_id):
             comment.save()
     return redirect('blog:post_detail', post_id=post.id)
 
-
 @login_required
 def edit_comment(request, post_id, comment_id):
     comment = get_object_or_404(Comment, id=comment_id, post_id=post_id)
@@ -192,7 +191,6 @@ def edit_comment(request, post_id, comment_id):
         'comment': comment,
         'post': comment.post,
     })
-
 
 @login_required
 def delete_comment(request, post_id, comment_id):
